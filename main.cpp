@@ -51,7 +51,42 @@ int countRemainingEnemies(const bool enemyAlive[], int index, int total){
 
 
 
+
+
+
 int main() {
+
+    cout << "           Defending the cosmos" << endl;
+    cout << "               Space Invaders" << endl;
+    for (int i = 0; i <= 20; i++) {
+        cout << "*"
+    }
+
+    cout << " [ 1 ]: Start Game" << endl;
+    cout << " [ 2 ]: How to play" << endl;
+    cout << " [ 3 ]: View High Score" << endl;
+    cout << " [ 4 ]: Quit Game" << endl;
+
+    int choice;
+
+    switch (choice);
+
+    case 1: 
+
+    break;
+
+    case 2:
+
+    break;
+
+    case 3:
+
+    break;
+
+    case 4:
+
+    break;
+
 
     return 0;
 }
