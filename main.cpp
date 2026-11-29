@@ -19,6 +19,16 @@ const int FRAME_LINES = ROWS + 2;
 
 
 
+//-----------Enemy Counts-------------
+int countRemainingEnemies(const bool enemyAlive[], int index, int total){
+    if (index == total)
+        return 0;
+    return (enemyAlive[index] ? 1 : 0) +
+    countRemainingEnemies(enemyAlive, index + 1, total);
+}
+
+
+
 
 
 
