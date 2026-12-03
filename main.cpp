@@ -1,6 +1,6 @@
 #include <iostream>
-#include <fstream> 
-#include <windows.h> 
+#include <fstream>
+#include <windows.h>
 #include <string>
 #include <conio.h>
 
@@ -49,6 +49,15 @@ int countRemainingEnemies(const bool enemyAlive[], int index, int total){
 
 
 
+
+
+
+
+
+//Space Field with all the required characters to make the game, will use 2D arrays.
+void spaceField () {
+    
+}
 
 
 
