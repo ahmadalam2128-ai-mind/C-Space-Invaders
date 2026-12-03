@@ -1,8 +1,9 @@
+//Space Invaders Game on Terminal.
 #include <iostream>
-#include <fstream>
-#include <conio.h>
-#include <windows.h>
-#include <string>
+#include <fstream> //library for reading a file & saving it into a file (HighScore.txt).
+#include <conio.h> //library for console controls 
+#include <windows.h> //Windows OS functions
+#include <string> //library for string variables
 
 using namespace std;
 
@@ -14,8 +15,6 @@ const int ENEMY_COUNT = 5;
 const int BULLET_COUNT = 5;
 const int PLAYER_ROW = ROWS - 2;
 const int FRAME_LINES = ROWS + 2;
-
-
 
 
 
@@ -56,6 +55,7 @@ int countRemainingEnemies(const bool enemyAlive[], int index, int total){
 
 //Space Field with all the required characters to make the game, will use 2D arrays.
 void spaceField () {
+
     
 }
 
