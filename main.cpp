@@ -1,8 +1,8 @@
 #include <iostream>
 #include <fstream>
+#include <conio.h>
 #include <windows.h>
 #include <string>
-#include <conio.h>
 
 using namespace std;
 
