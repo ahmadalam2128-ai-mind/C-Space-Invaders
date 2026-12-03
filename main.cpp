@@ -1,12 +1,12 @@
 #include <iostream>
-#include <fstream>
-#include <windows.h>
+#include <fstream> 
+#include <windows.h> 
 #include <string>
 #include <conio.h>
 
 using namespace std;
 
-//Funtions for the whole game
+//use camelCase for functions & variables, SCREAMING_SNAKE_CASE for const variables & lowercase for file handling.
 
 const int ROWS = 14;
 const int COLS = 36;
