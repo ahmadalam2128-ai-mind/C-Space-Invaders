@@ -16,9 +16,17 @@ const int BULLET_COUNT = 5;
 const int PLAYER_ROW = ROWS - 2;
 const int FRAME_LINES = ROWS + 2;
 
+// [FILE HANDLING]
+int loadHighScore {
+
+}
+
+void saveHighScore {
+
+}
 
 
-//-----------Enemy Counts-------------
+// [Enemy Counts]
 int countRemainingEnemies(const bool enemyAlive[], int index, int total){
     if (index == total)
         return 0;
@@ -53,22 +61,103 @@ int countRemainingEnemies(const bool enemyAlive[], int index, int total){
 
 
 
-//Space Field with all the required characters to make the game, will use 2D arrays.
-void spaceField () {
 
-    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void movePlayer(){
+
+
 }
 
 
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// ~~~~~~~~~~~~~~~~Terminal Helpers~~~~~~~~~~~~~~~~~
+//Space Field with all the required characters to make the game, will use 2D arrays.
+void spaceField (char field[ROWS][COLS], ) {
+    for (int i = 0; i <= ROWS; i++) {
+        for (int j = 0; j <= COLS; j++) {
+            cout << " ";
+        }
+    }
+    for (int i = 0; )
+    
+    
+}
+/*the spaceField function built it in memory, the 
+upcoming function prints it.*/
+void printField() {
+
+}
+
+
+{
+    int key = _getch(); //get character: 
+    if (key == 0 || key == 224) {
+        int arrow = _getch();
+    }
+}
+
+
+
 int main() {
+
+    int playerX = COLS / 2; 
+    int 
+
+    //will add file handling funciton first
+    bool menuRunning = true;
+    
+    while (menuRunning) {
+
 
     cout << "           Defending the cosmos" << endl;
     cout << "               Space Invaders" << endl;
     for (int i = 0; i <= 20; i++) {
-        cout << "*"
+        cout << "*";
     }
 
     cout << " [ 1 ]: Start Game" << endl;
@@ -76,26 +165,31 @@ int main() {
     cout << " [ 3 ]: View High Score" << endl;
     cout << " [ 4 ]: Quit Game" << endl;
 
+
     int choice;
 
     switch (choice);
 
     case 1: 
-
-    break;
+        gamePlay(highScore);
+        break;
 
     case 2:
-
-    break;
+        showInstructions()
+        break;
 
     case 3:
-
+        cout << "High Score: " << highScore << "\n";
+        cout << "Press any key to return...";
+        _getch();
     break;
 
     case 4:
-
+        menuRunning = false;
     break;
 
+    cout << "\033[2J\033[H";
+    cout << "See you soon!\n";
 
     return 0;
 }
