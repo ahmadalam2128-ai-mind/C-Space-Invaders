@@ -1,4 +1,4 @@
-//Space Invaders Game on Terminal.
+//Space Invaders Game on Terminal. 
 #include <iostream>
 #include <fstream> //library for reading a file & saving it into a file (HighScore.txt).
 #include <conio.h> //library for console controls 
@@ -16,11 +16,14 @@ const int BULLET_COUNT = 5;
 const int PLAYER_ROW = ROWS - 2;
 const int FRAME_LINES = ROWS + 2;
 
-// [FILE HANDLING]
+// 📁 [FILE HANDLING]
 int loadHighScore {
+        int highScore = 0;
     fstream file ("highscore.txt", ios::in); //opens the file highscore.txt and has an input stream.
-    if (file.is_open){
-        file << highscore;
+    if (file.is_open()){
+        file >> highscore;
+    }
+    return highScore;
 }
 
 void saveHighScore {
