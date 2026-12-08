@@ -1,4 +1,4 @@
-//Space Invaders Game on Terminal. 
+// 🚀 Space Invaders Game on Terminal. 
 #include <iostream>
 #include <fstream> //library for reading a file & saving it into a file (HighScore.txt).
 #include <conio.h> //library for console controls 
@@ -16,26 +16,28 @@ const int BULLET_COUNT = 5;
 const int PLAYER_ROW = ROWS - 2;
 const int FRAME_LINES = ROWS + 2;
 
-// 📁 [FILE HANDLING]
+// [FILE HANDLING] 📁
 int loadHighScore {
         int highScore = 0;
-    fstream file ("highscore.txt", ios::in); //opens the file highscore.txt and has an input stream.
+    fstream file ("highScore.txt", ios::in); //opens the file highscore.txt and has an input stream.
     if (file.is_open()){
-        file >> highscore;
+        file >> highScore; //the stream extraction operator reads/extracts the data from the file stream object into the variable
     }
     return highScore;
 }
-
-void saveHighScore {
+//The function which will modify the value of highScore.
+void saveHighScore () {
 
 }
 
 
-// [Enemy Counts]
+// [Enemy Counts] 👾👾👾
 int countRemainingEnemies(const bool enemyAlive[], int index, int total){
+    
     if (index == total)
         return 0;
-    return (enemyAlive[index] ? 1 : 0) +
+    
+        return (enemyAlive[index] ? 1 : 0) +
     countRemainingEnemies(enemyAlive, index + 1, total);
 }
 
@@ -122,36 +124,35 @@ void movePlayer(){
 
 // [Terminal Helpers]
 //Space Field with all the required characters to make the game, will use 2D arrays.
-void spaceField (char field[ROWS][COLS], ) {
+void spaceField (char field[ROWS][COLS]) {
     for (int i = 0; i <= ROWS; i++) {
         for (int j = 0; j <= COLS; j++) {
             cout << " ";
         }
     }
-    for (int i = 0; )
+   
     
     
 }
 /*the spaceField function built it in memory, the 
 upcoming function prints it.*/
 void printField() {
-
-}
-
-
-{
-    int key = _getch(); //get character: 
-    if (key == 0 || key == 224) {
-        int arrow = _getch();
+    
+    {
+        int key = _getch(); //get character: 
+        if (key == 0 || key == 224) {
+            int arrow = _getch();
+        }
     }
+    
 }
+
 
 
 
 int main() {
 
     int playerX = COLS / 2; 
-    int 
 
     //will add file handling funciton first
     bool menuRunning = true;
@@ -170,17 +171,16 @@ int main() {
     cout << " [ 3 ]: View High Score" << endl;
     cout << " [ 4 ]: Quit Game" << endl;
 
-
     int choice;
 
-    switch (choice);
+    switch (choice){
 
     case 1: 
         gamePlay(highScore);
         break;
 
     case 2:
-        showInstructions()
+        showInstructions();
         break;
 
     case 3:
