@@ -18,7 +18,9 @@ const int FRAME_LINES = ROWS + 2;
 
 // [FILE HANDLING]
 int loadHighScore {
-
+    fstream file ("highscore.txt", ios::in); //opens the file highscore.txt and has an input stream.
+    if (file.is_open){
+        file << highscore;
 }
 
 void saveHighScore {
@@ -115,7 +117,7 @@ void movePlayer(){
 
 
 
-// ~~~~~~~~~~~~~~~~Terminal Helpers~~~~~~~~~~~~~~~~~
+// [Terminal Helpers]
 //Space Field with all the required characters to make the game, will use 2D arrays.
 void spaceField (char field[ROWS][COLS], ) {
     for (int i = 0; i <= ROWS; i++) {
@@ -154,13 +156,13 @@ int main() {
     while (menuRunning) {
 
 
-    cout << "           Defending the cosmos" << endl;
-    cout << "               Space Invaders" << endl;
-    for (int i = 0; i <= 20; i++) {
+    cout << "         Defending the cosmos" << endl;
+    cout << "             Space Invaders" << endl;
+    for (int i = 0; i <= 40; i++) {
         cout << "*";
     }
 
-    cout << " [ 1 ]: Start Game" << endl;
+    cout << "\n [ 1 ]: Start Game" << endl;
     cout << " [ 2 ]: How to play" << endl;
     cout << " [ 3 ]: View High Score" << endl;
     cout << " [ 4 ]: Quit Game" << endl;
@@ -187,6 +189,9 @@ int main() {
     case 4:
         menuRunning = false;
     break;
+
+    }
+}
 
     cout << "\033[2J\033[H";
     cout << "See you soon!\n";
