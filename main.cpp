@@ -34,8 +34,6 @@ void saveHighScore {
     }
 }
 
-
-
 // [Enemy Counts] 👾👾👾
 int countRemainingEnemies(const bool enemyAlive[], int index, int total){
     if (index == total)
