@@ -49,8 +49,8 @@ int countRemainingEnemies(const bool enemyAlive[], int index, int total){
     return (enemyAlive[index] ? 1 : 0) + countRemainingEnemies(enemyAlive, index + 1, total);
     }
 }
-
-
+// 🎮 [Game setup]
+void initializeGame(int enemyX[] ,int enemyY[]  )
 
 
 
