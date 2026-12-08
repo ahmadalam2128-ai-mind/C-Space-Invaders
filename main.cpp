@@ -17,26 +17,37 @@ const int PLAYER_ROW = ROWS - 2;
 const int FRAME_LINES = ROWS + 2;
 
 // 📁 [FILE HANDLING]
-int loadHighScore {
-        int highScore = 0;
-    fstream file ("highscore.txt", ios::in); //opens the file highscore.txt and has an input stream.
-    if (file.is_open()){
-        file >> highscore;
+int loadHighScore(){
+    int highScore = 0 ;
+    ifstream file("highscore.txt", ios::in) ; //opens the file highscore.txt and has an input stream.
+        if (file.is_open()){
+            file >> highScore;
+        }else{
+        return highScore; 
     }
-    return highScore;
 }
 
-void saveHighScore {
+void saveHighScore(int score, int *highScore){
+    if (score > *highScore){
+        *highScore = score;
+        ofstream file("highscore.txt");
 
+        if (file.is_open()){
+            file << *highScore;
+            file.close();
+        }
+    }
 }
+
 
 
 // [Enemy Counts]
 int countRemainingEnemies(const bool enemyAlive[], int index, int total){
-    if (index == total)
+    if (index == total){
         return 0;
-    return (enemyAlive[index] ? 1 : 0) +
-    countRemainingEnemies(enemyAlive, index + 1, total);
+    }else{
+    return (enemyAlive[index] ? 1 : 0) + countRemainingEnemies(enemyAlive, index + 1, total);
+    }
 }
 
 
@@ -122,10 +133,10 @@ void movePlayer(){
 
 // [Terminal Helpers]
 //Space Field with all the required characters to make the game, will use 2D arrays.
-void spaceField (char field[ROWS][COLS], ) {
+void spaceField (char field[ROWS][COLS]) {
     for (int i = 0; i <= ROWS; i++) {
-        for (int j = 0; j <= COLS; j++) {
-            cout << " ";
+        for (int j = 0; j <= COLS; j++){
+            cout << " " ;
         }
     }
     for (int i = 0; )
