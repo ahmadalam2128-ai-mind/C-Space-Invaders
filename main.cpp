@@ -17,13 +17,21 @@ const int PLAYER_ROW = ROWS - 2;
 const int FRAME_LINES = ROWS + 2;
 
 // 📁 [FILE HANDLING]
-int loadHighScore {
+
+int loadHighScore() {
         int highScore = 0;
+
     fstream file ("highscore.txt", ios::in); //opens the file highscore.txt and has an input stream.
-    if (file.is_open()){
+    
+    if (file.is_open())
+    {
         file >> highscore;
+        file.close();
     }
+
+    return highScore;
 }
+
 
 void saveHighScore {
 
@@ -68,63 +76,27 @@ void initializeGame(int enemyX[] ,int enemyY[] ,bool enemyAlive[] ,int bulletX[]
 
      }
 
-
-     }
-
-
-
+//[Player]
+void movePlayer(int key, int &playerX)
+{
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void movePlayer(){
 
 
 }
 
-
-
-
+void fireBullet()
+void moveBullets()
+void moveEnemies()
+void checkCollisions()
+void moveCursor()
+void buildBoard()
+void updateRow()
+void displayBoard()
+void playGame()
+saveHighScore()
+moveCursor()
+void showInstructions()
 
 
 
