@@ -88,6 +88,68 @@ void fireBullet(int playerX, int bulletX[], int bulletY[], bool bulletActive[]){
     }
 }
 
+// -------------------- Bullets --------------------
+
+void moveBullets(int bulletY[], bool bulletActive[])
+{
+    for (int i = 0; i < BULLET_COUNT; i++)
+    {
+        if (bulletActive[i])
+        {
+            bulletY[i]--;
+
+            if (bulletY[i] <= 0)
+                bulletActive[i] = false;
+        }
+    }
+}
+
+// -------------------- Enemies --------------------
+
+void moveEnemies(int enemyX[], int enemyY[], bool enemyAlive[],
+                 int &direction, int &lives)
+{
+    bool hitEdge = false;
+
+    for (int i = 0; i < ENEMY_COUNT; i++)
+    {
+        if (enemyAlive[i])
+        {
+            int nextX = enemyX[i] + direction;
+
+            if (nextX <= 1 || nextX >= COLS - 2)
+                hitEdge = true;
+        }
+    }
+
+    if (hitEdge)
+    {
+        direction = -direction;
+
+        for (int i = 0; i < ENEMY_COUNT; i++)
+        {
+            if (enemyAlive[i])
+            {
+                enemyY[i]++;
+
+                if (enemyY[i] >= PLAYER_ROW - 1)
+                {
+                    enemyAlive[i] = false;
+                    lives--;
+                }
+            }
+        }
+    }
+    else
+    {
+        for (int i = 0; i < ENEMY_COUNT; i++)
+        {
+            if (enemyAlive[i])
+                enemyX[i] += direction;
+        }
+    }
+}
+
 
 
 
