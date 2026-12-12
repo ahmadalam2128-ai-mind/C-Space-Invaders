@@ -21,7 +21,7 @@ const int FRAME_LINES = ROWS + 2;
 int loadHighScore() {
         int highScore = 0;
     //we will open the file for input into C++.
-    fstream file("highscore.txt", ios::in); //opens the file highscore.txt and has an input stream.
+    fstream file("highscore.txt", ios::in); //📂opens the file highscore.txt and has an input stream.
     
     if (file.is_open()) //a simple check to see if file is open.
     {
@@ -35,9 +35,9 @@ int loadHighScore() {
 //This function will save the highScore when the current score becomes higher than the highScore.
 void saveHighScore(int score, int *highScore) {
 
-        if (score > *highScore){
+        if (score > *highScore){ 
             *highScore = score;
-            ofstream file("highScore.txt");
+            ofstream file("highscore.txt");
             if(file.is_open()) {
                 file << *highScore;
                 file.close();
@@ -89,7 +89,7 @@ void initializeGame(int enemyX[] ,int enemyY[] ,bool enemyAlive[] ,int bulletX[]
 
 
 
-// -------------------- Bullets --------------------
+// 🔫 [Bullets]
 
 void moveBullets(int bulletY[], bool bulletActive[])
 {
@@ -105,7 +105,7 @@ void moveBullets(int bulletY[], bool bulletActive[])
     }
 }
 
-// -------------------- Enemies --------------------
+// 👽 [Enemies]
 
 void moveEnemies(int enemyX[], int enemyY[], bool enemyAlive[],
                  int &direction, int &lives)
@@ -213,8 +213,8 @@ void moveEnemies(int enemyX[], int enemyY[], bool enemyAlive[],
 
 
 
-
-void fireBullet()
+//Functions we will use.
+/*void fireBullet()
 void moveBullets()
 void moveEnemies()
 void checkCollisions()
@@ -225,7 +225,7 @@ void displayBoard()
 void playGame()
 saveHighScore()
 moveCursor()
-void showInstructions()
+void showInstructions()*/
 
 
 // [Terminal Helpers]
