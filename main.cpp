@@ -79,14 +79,10 @@ void initializeGame(int enemyX[] ,int enemyY[] ,bool enemyAlive[] ,int bulletX[]
 
      }
 
-//[Player]
-void movePlayer(int key, int &playerX)
-{
 
 
 
 
-}
 
 
 
@@ -156,6 +152,7 @@ void movePlayer(int key, int &playerX)
 
 
 
+     
 void fireBullet()
 void moveBullets()
 void moveEnemies()
