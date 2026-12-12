@@ -88,6 +88,74 @@ void movePlayer(int key, int &playerX)
 
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 void fireBullet()
 void moveBullets()
 void moveEnemies()
@@ -100,29 +168,6 @@ void playGame()
 saveHighScore()
 moveCursor()
 void showInstructions()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 // [Terminal Helpers]
