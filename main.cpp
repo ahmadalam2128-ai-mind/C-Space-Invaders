@@ -20,24 +20,27 @@ const int FRAME_LINES = ROWS + 2;
 
 int loadHighScore() {
         int highScore = 0;
-
-    fstream file ("highscore.txt", ios::in); //opens the file highscore.txt and has an input stream.
+    //we will open the file for input into C++.
+    fstream file("highscore.txt", ios::in); //opens the file highscore.txt and has an input stream.
     
-    if (file.is_open())
+    if (file.is_open()) //a simple check to see if file is open.
     {
-        file >> highscore;
+        file >> highScore; //inputting file content into the highScore variable.
         file.close();
     }
 
     return highScore;
 }
 
+//This function will save the highScore when the current score becomes higher than the highScore.
+void saveHighScore(int score, int *highScore) {
 
-void saveHighScore {
-
-        if (file.is_open()){
-            file << *highScore;
-            file.close();
+        if (score > *highScore){
+            *highScore = score;
+            ofstream file("highScore.txt");
+            if(file.is_open()) {
+                file << *highScore;
+                file.close();
         }
     }
 }
@@ -53,25 +56,25 @@ int countRemainingEnemies(const bool enemyAlive[], int index, int total){
 }
 
 // 🎮 [Game setup]
-void initializeGame(int enemyX[] ,int enemyY[] ,bool enemyAlive[] ,int bulletX[],
-      
+void initializeGame(int enemyX[] ,int enemyY[] ,bool enemyAlive[] ,int bulletX[], 
      int bulletY[] ,bool bulletActive[] ,int &playerX ,int &score ,int &lives){
-     playerX = COLS /2;
-     score = 0;
-     lives = 3;
+     
+    playerX = COLS /2;
+    score = 0;
+    lives = 3;
      
      
-     for (int i=0; i<ENEMY_COUNT; i++){
+        for (int i=0; i<ENEMY_COUNT; i++){
 
-        enemyX[i] = 4 + i * 6;
-        enemyY[i] = 2;
-        enemyAlive[i] = true;
+    enemyX[i] = 4 + i * 6;
+    enemyY[i] = 2;
+    enemyAlive[i] = true;
      }
 
-    for(int i =0; i < BULLET_COUNT; i++){
-        bulletX[i] = 0;
-        bulletY[i] = 0;
-        bulletActive[i] = false;
+        for(int i =0; i < BULLET_COUNT; i++){
+    bulletX[i] = 0;
+    bulletY[i] = 0;
+    bulletActive[i] = false;
     }
 
      }
