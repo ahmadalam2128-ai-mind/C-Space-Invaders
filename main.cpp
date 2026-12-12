@@ -17,16 +17,15 @@ const int PLAYER_ROW = ROWS - 2;
 const int FRAME_LINES = ROWS + 2;
 
 // 📁 [FILE HANDLING]
-int loadHighScore {
-        int highScore = 0;
+int loadHighScore (){
+        int* highScore = 0 ;
     fstream file ("highscore.txt", ios::in); //opens the file highscore.txt and has an input stream.
     if (file.is_open()){
-        file >> highscore;
+        file >> *highScore;
     }
 }
-
-void saveHighScore {
-
+void saveHighScore (){
+    fstream file ("highscore.txt", ios::in);
         if (file.is_open()){
             file << *highScore;
             file.close();
@@ -71,56 +70,25 @@ void initializeGame(int enemyX[] ,int enemyY[] ,bool enemyAlive[] ,int bulletX[]
 
      }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void movePlayer(){
-
-
+//-----------[Player Movement Keys Defined]-----------
+    void movePlayer(int key, int &playerX){
+    if ((key == 'a' || key == 'A') && playerX > 1)
+        playerX--;
+    else if ((key == 'd' || key == 'D') && playerX < COLS - 2)
+        playerX++;
 }
+void fireBullet(int playerX, int bulletX[], int bulletY[], bool bulletActive[]){
+    for (int i = 0; i < BULLET_COUNT; i++){
+        if (!bulletActive[i]){
+            bulletX[i] = playerX;
+            bulletY[i] = PLAYER_ROW - 1;
+            bulletActive[i] = true;
+            return;
+        }
+    }
+}
+
+
 
 
 
