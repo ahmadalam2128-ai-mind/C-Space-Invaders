@@ -174,7 +174,10 @@ void moveEnemies(int enemyX[], int enemyY[], bool enemyAlive[],
 
 
 
-
+void checkCollisions(const int enemyX[], const int enemyY[], 
+                    bool enemyAlive[], const int bulletX[],
+                    const int bulletY[], bool bulletActive[], 
+                int *score[])
 
 
 
