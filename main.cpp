@@ -8,7 +8,7 @@
 using namespace std;
 
 //use camelCase for functions & variables, SCREAMING_SNAKE_CASE for const variables & lowercase for file handling.
-
+//Global Variables
 const int ROWS = 14;
 const int COLS = 36;
 const int ENEMY_COUNT = 5;
@@ -51,33 +51,33 @@ int countRemainingEnemies(const bool enemyAlive[], int index, int total){
     if (index == total)
         return 0;
         
-    return (enemyAlive[index] ? 1 : 0) +
-    countRemainingEnemies(enemyAlive, index + 1, total);
+    return (enemyAlive[index] ? 1 : 0) + //if (enemyAlive[index]) {current = 1}; else {current = 0;} 
+    countRemainingEnemies(enemyAlive, index + 1, total); //current + countRemainingEnemies(enemyAlive[], index + 1, total)
 }
 
 // 🎮 [Game setup]
-void initializeGame(int enemyX[] ,int enemyY[] ,bool enemyAlive[] ,int bulletX[], 
-     int bulletY[] ,bool bulletActive[] ,int &playerX ,int &score ,int &lives){
-     
-    playerX = COLS /2;
+
+void initializeGame(int enemyX[] , int enemyY[], bool enemyAlive[] ,
+    int bulletX[], int bulletY[], bool bulletActive[] ,
+    int &playerX ,int &score, int &lives){
+    //Goal: Initialize player, score and lives to reset after every game end.
+    playerX = COLS /2; //player in the middle of the X-axis.
     score = 0;
     lives = 3;
-     
-     
-        for (int i=0; i<ENEMY_COUNT; i++){
-
-    enemyX[i] = 4 + i * 6;
-    enemyY[i] = 2;
-    enemyAlive[i] = true;
+        //Enemies will be positioned.
+        for(int i = 0; i < ENEMY_COUNT; i++)
+    {
+    enemyX[i] = 4 + i * 6; //Enemies positioned at 4, 10, 16, 22, 28.
+    enemyY[i] = 2; //Places enemy on 2nd row.
+    enemyAlive[i] = true; //Each enemy is true at start of round.
      }
-
-        for(int i =0; i < BULLET_COUNT; i++){
+        //This will reset the bullet pool. 
+        for(int i = 0; i < BULLET_COUNT; i++){
     bulletX[i] = 0;
     bulletY[i] = 0;
     bulletActive[i] = false;
     }
-
-     }
+}
 
 
 
@@ -177,7 +177,9 @@ void moveEnemies(int enemyX[], int enemyY[], bool enemyAlive[],
 void checkCollisions(const int enemyX[], const int enemyY[], 
                     bool enemyAlive[], const int bulletX[],
                     const int bulletY[], bool bulletActive[], 
-                int *score[])
+                int *score[]) {
+
+                }
 
 
 
@@ -260,15 +262,13 @@ void printField() {
 
 
 int main() {
-
-    int playerX = COLS / 2; 
-
-    //will add file handling funciton first
+    int highScore = loadhighScore();
     bool menuRunning = true;
     
     while (menuRunning) {
-
-
+    
+        cout << "\033[2J\033[H"; //
+    
     cout << "         Defending the cosmos" << endl;
     cout << "             Space Invaders" << endl;
     for (int i = 0; i <= 40; i++) {
