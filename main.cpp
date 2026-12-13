@@ -38,7 +38,7 @@ void saveHighScore(int score, int *highScore) {
         if (score > *highScore){ 
             *highScore = score;
             ofstream file("highscore.txt");
-            if(file.is_open()) {
+            if(file.is_open()) { //
                 file << *highScore;
                 file.close();
         }
