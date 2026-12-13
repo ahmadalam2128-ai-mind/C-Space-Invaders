@@ -89,6 +89,12 @@ void initializeGame(int enemyX[] , int enemyY[], bool enemyAlive[] ,
 
 
 
+
+
+
+
+
+
 // 🔫 [Bullets]
 
 void moveBullets(int bulletY[], bool bulletActive[])
