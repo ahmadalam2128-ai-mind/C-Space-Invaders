@@ -100,6 +100,23 @@ void initializeGame(int enemyX[] , int enemyY[], bool enemyAlive[] ,
     }
 
 
+    //   Fires one bullet from just above the player , if a free slot exists
+
+        void fireBullet(int playerX, int bulletX[], int bulletY[], 
+                                     bool bulletActive[])
+        {
+            for (int i=0; i < BULLET_COUNT; i++)
+            {
+            if(!bulletActive[i])
+            {
+                bulletX[i] = playerX;
+                bulletY[i] = PLAYER_ROW -1;
+                bulletActive[i] = true;
+                return;
+            }   
+        }
+
+    }
 
 
 
