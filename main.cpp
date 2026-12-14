@@ -78,11 +78,45 @@ void initializeGame(int enemyX[] , int enemyY[], bool enemyAlive[] ,
     bulletActive[i] = false;
     }
 }
+    
+
+// -------------PLAYER
+
+    // Moves the player left (A)or right (D),staying inside the borders.
+    
+
+    void movePlayer(int key, int &playerX){
+        // move left only if not touching the wall
+
+        if((key=='a'||key=='A')&& playerX > 1)
+                
+                playerX--;
+
+        // move right only if not touching the right wall 
+
+        else if((key=='d'||key=='D') &&playerX < COLS - 2)
+
+                playerX++;
+    }
 
 
+    //   Fires one bullet from just above the player , if a free slot exists
 
+        void fireBullet(int playerX, int bulletX[], int bulletY[], 
+                                     bool bulletActive[])
+        {
+            for (int i=0; i < BULLET_COUNT; i++)
+            {
+            if(!bulletActive[i])
+            {
+                bulletX[i] = playerX;
+                bulletY[i] = PLAYER_ROW -1;
+                bulletActive[i] = true;
+                return;
+            }   
+        }
 
-
+    }
 
 
 
