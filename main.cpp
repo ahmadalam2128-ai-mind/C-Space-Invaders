@@ -78,9 +78,26 @@ void initializeGame(int enemyX[] , int enemyY[], bool enemyAlive[] ,
     bulletActive[i] = false;
     }
 }
+    
 
+// -------------PLAYER
 
+    // Moves the player left (A)or right (D),staying inside the borders.
+    
 
+    void movePlayer(int key, int &playerX){
+        // move left only if not touching the wall
+
+        if((key=='a'||key=='A')&& playerX > 1)
+                
+                playerX--;
+
+        // move right only if not touching the right wall 
+
+        else if((key=='d'||key=='D') &&playerX < COLS - 2)
+
+                playerX++;
+    }
 
 
 
