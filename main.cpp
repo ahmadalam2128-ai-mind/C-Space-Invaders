@@ -45,7 +45,7 @@ void saveHighScore(int score, int *highScore) {
     }
 }
 
-// [Enemy Counts] 👾👾👾
+// [Enemy Counts] 👾
 int countRemainingEnemies(const bool enemyAlive[], int index, int total){
 
     if (index == total)
@@ -78,22 +78,6 @@ void initializeGame(int enemyX[] , int enemyY[], bool enemyAlive[] ,
     bulletActive[i] = false;
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -194,26 +178,13 @@ void checkCollisions(const int enemyX[], const int enemyY[],
                     bool enemyAlive[], const int bulletX[],
                     const int bulletY[], bool bulletActive[], 
                 int *score[])
-{
+                {
     for (int b = 0; b < BULLET_COUNT; b++)
     {
         if (bulletActive[b])
         {
             for (int e = 0; e < ENEMY_COUNT; e++)
-                {
-                if (enemyAlive[e] &&
-                    bulletX[b] == enemyX[e] &&
-                    bulletY[b] == enemyY[e])
-                {
-                    enemyAlive[e] = false;
-                    bulletActive[b] = false;
-                    *score += 10;
-                    break;
-                }
-            }
-        }
-    }
-}
+
 
 
 
