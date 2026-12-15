@@ -272,6 +272,7 @@ void checkCollisions(const int enemyX[], const int enemyY[],
 
 
 
+
 //Functions we will use.
 /*void fireBullet()
 void moveBullets()
@@ -320,7 +321,22 @@ void printField() {
 
 
 
+// -------------------- Instructions --------------------
 
+void showInstructions()
+{
+    cout << "\033[2J\033[H";
+
+    cout << "SPACE SHOOTER - INSTRUCTIONS\n\n";
+    cout << "A / Left arrow : Move left\n";
+    cout << "D / Right arrow: Move right\n";
+    cout << "SPACE          : Fire\n";
+    cout << "Q              : Quit current game\n\n";
+    cout << "Destroy all five enemies. You have three lives.\n";
+    cout << "Press any key to return to the menu...";
+
+    _getch();
+}
 
 
 int main() {
