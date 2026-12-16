@@ -184,23 +184,7 @@ void moveEnemies(int enemyX[], int enemyY[], bool enemyAlive[],
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // ----------- Collision Detection
-
 void checkCollisions(const int enemyX[], const int enemyY[], 
                     bool enemyAlive[], const int bulletX[],
                     const int bulletY[], bool bulletActive[], 
@@ -224,7 +208,7 @@ void checkCollisions(const int enemyX[], const int enemyY[],
             }
         }
     }
-}                                
+}                          
 
 
 
@@ -281,6 +265,7 @@ void checkCollisions(const int enemyX[], const int enemyY[],
 
 
 
+void updateRow(const char currentRow[], char previousRow[], int row)
 
 
 
