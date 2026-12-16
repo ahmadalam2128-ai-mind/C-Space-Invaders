@@ -277,6 +277,12 @@ void updateRow(const char currentRow[], char previousRow[], int row)
             continue;
         }
 
+        int start = c;
+
+        while (c < COLS && currentRow[c] != previousRow[c])
+            c++;
+
+
 
 
 
