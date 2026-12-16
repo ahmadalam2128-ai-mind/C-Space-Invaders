@@ -281,7 +281,16 @@ void updateRow(const char currentRow[], char previousRow[], int row)
 
         while (c < COLS && currentRow[c] != previousRow[c])
             c++;
+        
+        moveCursor(row + 1, start + 1);
 
+        for (int i = start; i < c; i++)
+        {
+            cout << currentRow[i];
+            previousRow[i] = currentRow[i];
+        }
+    }
+}
 
 
 
