@@ -266,6 +266,30 @@ void checkCollisions(const int enemyX[], const int enemyY[],
 
 
 void updateRow(const char currentRow[], char previousRow[], int row)
+{
+    int c = 0;
+
+    while (c < COLS)
+    {
+        if (currentRow[c] == previousRow[c])
+        {
+            c++;
+            continue;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 
 
 
