@@ -1,4 +1,4 @@
-// 🚀 Space Invaders Game on Terminal. 
+// Space Invaders Game on Terminal. 
 #include <iostream>
 #include <fstream> //library for reading a file & saving it into a file (HighScore.txt).
 #include <conio.h> //library for console controls 
@@ -16,12 +16,12 @@ const int BULLET_COUNT = 5;
 const int PLAYER_ROW = ROWS - 2;
 const int FRAME_LINES = ROWS + 2;
 
-// 📁 [FILE HANDLING]
+// [FILE HANDLING]
 
 int loadHighScore() {
         int highScore = 0;
     //we will open the file for input into C++.
-    fstream file("highscore.txt", ios::in); //📂opens the file highscore.txt and has an input stream.
+    fstream file("highscore.txt", ios::in); //opens the file highscore.txt and has an input stream.
     
     if (file.is_open()) //a simple check to see if file is open.
     {
@@ -45,7 +45,7 @@ void saveHighScore(int score, int *highScore) {
     }
 }
 
-// [Enemy Counts] 👾
+// [Enemy Counts] 
 int countRemainingEnemies(const bool enemyAlive[], int index, int total){
 
     if (index == total)
@@ -55,7 +55,7 @@ int countRemainingEnemies(const bool enemyAlive[], int index, int total){
     countRemainingEnemies(enemyAlive, index + 1, total); //current + countRemainingEnemies(enemyAlive[], index + 1, total)
 }
 
-// 🎮 [Game setup]
+// [Game setup]
 
 void initializeGame(int enemyX[] , int enemyY[], bool enemyAlive[] ,
     int bulletX[], int bulletY[], bool bulletActive[] ,
@@ -80,7 +80,6 @@ void initializeGame(int enemyX[] , int enemyY[], bool enemyAlive[] ,
 }    
 // Moves the player left (A)or right (D),staying inside the borders.
 // [Player]
-
 void movePlayer(int key, int &playerX)
 {
     if ((key == 'a' || key == 'A') && playerX > 1)
@@ -91,17 +90,20 @@ void movePlayer(int key, int &playerX)
 }
 
 
-    //   Fires one bullet from just above the player , if a free slot exists
+//Fires one bullet from just above the player, if a free slot exists
 
-        void fireBullet(int playerX, int bulletX[], int bulletY[], 
-                                     bool bulletActive[])
-        {
-            for (int i=0; i < BULLET_COUNT; i++)
-            {
-            if(!bulletActive[i])
-            {
-                bulletX[i] = playerX;
-                bulletY[i] = PLAYER_ROW -1;
+        
+
+
+void fireBullet(int playerX, int bulletX[], int bulletY[], 
+                bool bulletActive[])
+    {
+    for (int i=0; i < BULLET_COUNT; i++)
+    {
+    if(!bulletActive[i])
+    {
+    bulletX[i] = playerX;
+    bulletY[i] = PLAYER_ROW - 1;
                 bulletActive[i] = true;
                 return;
             }   
@@ -246,6 +248,150 @@ void checkCollisions(const int enemyX[], const int enemyY[],
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void playGame(int &highScore) {
+    int enemyX[ENEMY_COUNT];
+    int enemyY[ENEMY_COUNT];
+    bool enemyAlive[ENEMY_COUNT];
+
+    int bulletX[BULLET_COUNT];
+    int bulletY[BULLET_COUNT];
+    bool bulletActive[BULLET_COUNT];
+
+    int playerX;
+    int lives;
+    int score;
+
+    int direction = 1;
+    bool running = true;
+
+    initializeGame(enemyX, enemyY, enemyAlive,
+                bulletX, bulletY, bulletActive,
+                playerX, score, lives);
+
+                char previousBoard[ROWS][COLS];
+                for (int r = 0; r < ROWS; r++) {
+                    for (int c = 0; c < COLS; c++) {
+                        previousBoard 
+                    }
+                }
+
+
+}
 
 
 
