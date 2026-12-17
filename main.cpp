@@ -111,18 +111,7 @@ void fireBullet(int playerX, int bulletX[], int bulletY[],
 
     }
 
-
-
-
-
-
-
-
-
-
-
 // 🔫 [Bullets]
-
 void moveBullets(int bulletY[], bool bulletActive[])
 {
     for (int i = 0; i < BULLET_COUNT; i++)
@@ -213,7 +202,10 @@ void checkCollisions(const int enemyX[], const int enemyY[],
 
 
 
-
+void moveCursor(int row, int col)
+{
+    cout << "\033[" << row << ";" << col << "H";
+}
 
 
 
@@ -291,30 +283,6 @@ void updateRow(const char currentRow[], char previousRow[], int row)
         }
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-
-
-
-
-
-
-
-
-
 
 
 
