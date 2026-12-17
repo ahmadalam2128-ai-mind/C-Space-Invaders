@@ -207,6 +207,16 @@ void moveCursor(int row, int col)
     cout << "\033[" << row << ";" << col << "H";
 }
 
+// Build one complete board in memory.
+// This is our "current frame".
+void buildBoard(char board[ROWS][COLS],
+                int playerX,
+                const int enemyX[],
+                const int enemyY[],
+                const bool enemyAlive[],
+                const int bulletX[],
+                const int bulletY[],
+                const bool bulletActive[])
 
 
 
