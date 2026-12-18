@@ -111,18 +111,7 @@ void fireBullet(int playerX, int bulletX[], int bulletY[],
 
     }
 
-
-
-
-
-
-
-
-
-
-
 // 🔫 [Bullets]
-
 void moveBullets(int bulletY[], bool bulletActive[])
 {
     for (int i = 0; i < BULLET_COUNT; i++)
@@ -184,23 +173,7 @@ void moveEnemies(int enemyX[], int enemyY[], bool enemyAlive[],
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // ----------- Collision Detection
-
 void checkCollisions(const int enemyX[], const int enemyY[], 
                     bool enemyAlive[], const int bulletX[],
                     const int bulletY[], bool bulletActive[], 
@@ -224,11 +197,48 @@ void checkCollisions(const int enemyX[], const int enemyY[],
             }
         }
     }
-}                                
+}                          
 
 
+//---------Terminal Helper-------------
 
+void moveCursor(int row, int col)
+{
+    cout << "\033[" << row << ";" << col << "H";
+}
 
+// Build one complete board in memory.
+// This is our "current frame".
+void buildBoard(char board[ROWS][COLS],
+                int playerX,
+                const int enemyX[],
+                const int enemyY[],
+                const bool enemyAlive[],
+                const int bulletX[],
+                const int bulletY[],
+                const bool bulletActive[]){
+    for (int r = 0; r < ROWS; r++){
+        for (int c = 0; c < COLS; c++)
+            board[r][c] = ' ';
+    }
+    // Border
+    for (int c = 0; c < COLS; c++){
+        board[0][c] = '-';
+        board[ROWS - 1][c] = '-';
+    }
+    for (int r = 0; r < ROWS; r++){
+        board[r][0] = '|';
+        board[r][COLS - 1] = '|';
+    }
+    // Enemies
+    for (int i = 0; i < ENEMY_COUNT; i++){
+        if (enemyAlive[i] &&
+            enemyY[i] > 0 &&
+            enemyY[i] < ROWS - 1)
+            {
+            board[enemyY[i]][enemyX[i]] = 'W';
+        }
+    }
 
 
 
@@ -279,18 +289,32 @@ void checkCollisions(const int enemyX[], const int enemyY[],
 
 
 
+void updateRow(const char currentRow[], char previousRow[], int row)
+{
+    int c = 0;
 
-
-
-
-
-
-
-
-
-
-
-
+    while (c < COLS)
+    {
+        if (currentRow[c] == previousRow[c])
+        {
+            c++;
+            continue;
+        }
+
+        int start = c;
+
+        while (c < COLS && currentRow[c] != previousRow[c])
+            c++;
+        
+        moveCursor(row + 1, start + 1);
+
+        for (int i = start; i < c; i++)
+        {
+            cout << currentRow[i];
+            previousRow[i] = currentRow[i];
+        }
+    }
+}
 
 
 
@@ -475,7 +499,7 @@ void showInstructions()
     _getch();
 }
 
-
+//-------------Main Function----------------
 int main() {
     int highScore = loadhighScore();
     bool menuRunning = true;
@@ -495,33 +519,42 @@ int main() {
     cout << " [ 3 ]: View High Score" << endl;
     cout << " [ 4 ]: Quit Game" << endl;
 
-    int choice;
+        int choice;
 
-    switch (choice){
+        if (!(cin >> choice)){
+            cin.clear();
+            cin.ignore(10000, '\n');
+            cout << "Invalid input. Press any key...";
+            _getch();
+            continue;
+        }
+        switch (choice){
+            case 1:
+                playGame(highScore);
+                break;
 
-    case 1: 
-        gamePlay(highScore);
-        break;
+            case 2:
+                showInstructions();
+                break;
 
-    case 2:
-        showInstructions();
-        break;
+            case 3:
+                cout << "High score: " << highScore << "\n";
+                cout << "Press any key to return...";
+                _getch();
+                break;
 
-    case 3:
-        cout << "High Score: " << highScore << "\n";
-        cout << "Press any key to return...";
-        _getch();
-    break;
+            case 4:
+                menuRunning = false;
+                break;
 
-    case 4:
-        menuRunning = false;
-    break;
-
+            default:
+                cout << "Invalid option. Press any key...";
+                _getch();
+        }
     }
-}
 
     cout << "\033[2J\033[H";
-    cout << "See you soon!\n";
+    cout << "Thanks for playing!\n";
 
     return 0;
 }
