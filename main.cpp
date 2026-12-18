@@ -477,7 +477,7 @@ void showInstructions()
     _getch();
 }
 
-
+//-------------Main Function----------------
 int main() {
     int highScore = loadhighScore();
     bool menuRunning = true;
@@ -497,33 +497,42 @@ int main() {
     cout << " [ 3 ]: View High Score" << endl;
     cout << " [ 4 ]: Quit Game" << endl;
 
-    int choice;
+        int choice;
 
-    switch (choice){
+        if (!(cin >> choice)){
+            cin.clear();
+            cin.ignore(10000, '\n');
+            cout << "Invalid input. Press any key...";
+            _getch();
+            continue;
+        }
+        switch (choice){
+            case 1:
+                playGame(highScore);
+                break;
 
-    case 1: 
-        gamePlay(highScore);
-        break;
+            case 2:
+                showInstructions();
+                break;
 
-    case 2:
-        showInstructions();
-        break;
+            case 3:
+                cout << "High score: " << highScore << "\n";
+                cout << "Press any key to return...";
+                _getch();
+                break;
 
-    case 3:
-        cout << "High Score: " << highScore << "\n";
-        cout << "Press any key to return...";
-        _getch();
-    break;
+            case 4:
+                menuRunning = false;
+                break;
 
-    case 4:
-        menuRunning = false;
-    break;
-
+            default:
+                cout << "Invalid option. Press any key...";
+                _getch();
+        }
     }
-}
 
     cout << "\033[2J\033[H";
-    cout << "See you soon!\n";
+    cout << "Thanks for playing!\n";
 
     return 0;
 }
