@@ -388,6 +388,7 @@ void playGame(int &highScore) {
                     for (int c = 0; c < COLS; c++) 
                         previousBoard[r][c] = '\0';
                 }
+                
 
 
 }
