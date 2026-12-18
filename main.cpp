@@ -259,36 +259,6 @@ void buildBoard(char board[ROWS][COLS],
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 void updateRow(const char currentRow[], char previousRow[], int row)
 {
     int c = 0;
@@ -324,7 +294,18 @@ void updateRow(const char currentRow[], char previousRow[], int row)
 
 
 
+void displayBoard(int playerX, 
+                const int enemyX[], const int enemyY[], const bool enemyAlive[],
+                const int bulletX[], const int bulletY[], const bool bulletActive[], 
+                int score, int lives, int highScore, 
+                char previousBoard[ROWS][COLS],
+                string &previousStatus, string &previousControls)
+{
+    char currentBoard[ROWS][COLS];
 
+    buildBoard{currentBoard, playerX, enemyX, enemyY, enemyAlive, bulletX
+            bulletY, }
+                }
 
 
 
