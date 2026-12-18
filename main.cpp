@@ -200,7 +200,7 @@ void checkCollisions(const int enemyX[], const int enemyY[],
 }                          
 
 
-
+//---------Terminal Helper-------------
 
 void moveCursor(int row, int col)
 {
@@ -216,7 +216,29 @@ void buildBoard(char board[ROWS][COLS],
                 const bool enemyAlive[],
                 const int bulletX[],
                 const int bulletY[],
-                const bool bulletActive[])
+                const bool bulletActive[]){
+    for (int r = 0; r < ROWS; r++){
+        for (int c = 0; c < COLS; c++)
+            board[r][c] = ' ';
+    }
+    // Border
+    for (int c = 0; c < COLS; c++){
+        board[0][c] = '-';
+        board[ROWS - 1][c] = '-';
+    }
+    for (int r = 0; r < ROWS; r++){
+        board[r][0] = '|';
+        board[r][COLS - 1] = '|';
+    }
+    // Enemies
+    for (int i = 0; i < ENEMY_COUNT; i++){
+        if (enemyAlive[i] &&
+            enemyY[i] > 0 &&
+            enemyY[i] < ROWS - 1)
+            {
+            board[enemyY[i]][enemyX[i]] = 'W';
+        }
+    }
 
 
 
