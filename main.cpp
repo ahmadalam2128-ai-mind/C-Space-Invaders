@@ -412,7 +412,40 @@ void playGame(int &highScore) {
                     for (int c = 0; c < COLS; c++) 
                         previousBoard[r][c] = '\0';
                 }
-                
+
+    string previousStatus = ""; //remembers the last status line: Score = 0, Lives: 3, HighScore = 0 
+    string previousControls = ""; //remembers the last controls line:
+//"A/D or arrows: move | SPACE: fire | Q: quit"
+                while (running && lives > 0 &&
+                countRemainingEnemies(enemyAlive, 0 , ENEMY_COUNT) > 0)
+
+                {
+
+                    while (_kbhit()) 
+                    {
+                        int key = _getch(); //removes the requirement for pressing "enter" for going to next frame
+                        if (key == 0 || key == 224){
+                            int arrow = _getch();
+                            if (arrow == 75) 
+                            movePlayer ('a', playerX);
+                            else if (arrow == 77)
+                            movePlayer ('d', playerX);
+                        }
+                        else if (key == 'q' || key == 'Q')
+                        {
+                            running = false;
+                        }
+                    
+                    
+                    }
+                }
+
+/* \033[2J clears the screen; \033[H moves the cursor to top-left (1,1).
+Done only ONCE before the loop so the game never flickers during play.*/
+    cout << "\033[2J\033[H";
+
+
+    DWORD lastEnemyMove = GetTickCount();
 
 
 }
