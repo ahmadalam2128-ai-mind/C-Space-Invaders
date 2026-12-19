@@ -240,21 +240,19 @@ void buildBoard(char board[ROWS][COLS],
         }
     }
 
+    // Bullets
+    for (int i = 0; i < BULLET_COUNT; i++){
+        if (bulletActive[i] &&
+            bulletY[i] > 0 &&
+            bulletY[i] < ROWS - 1)
+            {
+            board[bulletY[i]][bulletX[i]] = '|';
+        }
+    }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    // Player
+    board[PLAYER_ROW][playerX] = 'A';
+}
 
 
 
