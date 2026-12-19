@@ -177,7 +177,7 @@ void moveEnemies(int enemyX[], int enemyY[], bool enemyAlive[],
 void checkCollisions(const int enemyX[], const int enemyY[], 
                     bool enemyAlive[], const int bulletX[],
                     const int bulletY[], bool bulletActive[], 
-                int *score[])
+                    int *score)
 {                
     for (int b = 0; b < BULLET_COUNT; b++)
     {
@@ -200,7 +200,7 @@ void checkCollisions(const int enemyX[], const int enemyY[],
 }                          
 
 
-//---------Terminal Helper-------------
+//[Terminal Helper]
 
 void moveCursor(int row, int col)
 {
@@ -255,8 +255,6 @@ void buildBoard(char board[ROWS][COLS],
 }
 
 
-
-
 void updateRow(const char currentRow[], char previousRow[], int row)
 {
     int c = 0;
@@ -296,7 +294,7 @@ char currentBoard[ROWS][COLS];
 buildBoard(currentBoard, playerX, enemyX, enemyY, enemyAlive, 
             bulletX, bulletY, bulletActive);
 
-    for (int r = 0; r <= ROWS; r++) {
+    for (int r = 0; r < ROWS; r++) {
         updateRow(currentBoard[r], previousBoard[r], r);
     }
 
@@ -308,17 +306,26 @@ buildBoard(currentBoard, playerX, enemyX, enemyY, enemyAlive,
     string controls = 
     "A/D or arrows: move | SPACE: Fire | Q: Quit";
 
-    if(status != previousStatus) 
+    if (status != previousStatus)
     {
         moveCursor(ROWS + 1, 1);
+
+        // The status is padded so an older longer status cannot remain.
         string paddedStatus = status;
+        while ((int)paddedStatus.length() < COLS)
+            paddedStatus += ' ';
+
+        cout << paddedStatus;
+        previousStatus = status;
     }
-    if (controls != previousControls) {
-        moveCursor(ROWS + 2, 1)
+
+    if (controls != previousControls)
+    {
+        moveCursor(ROWS + 2, 1);
 
         string paddedControls = controls;
         while ((int)paddedControls.length() < COLS)
-        paddedControls += ' ';
+            paddedControls += ' ';
 
         cout << paddedControls;
         previousControls = controls;
@@ -388,7 +395,7 @@ while (running && lives > 0 && countRemainingEnemies(enemyAlive, 0 , ENEMY_COUNT
     {
         fireBullet(playerX, 
         bulletX, bulletY, 
-        bulletActive)
+        bulletActive);
     }
     else {
         movePlayer(key, playerX);
@@ -398,7 +405,7 @@ while (running && lives > 0 && countRemainingEnemies(enemyAlive, 0 , ENEMY_COUNT
     break;
     DWORD now = GetTickCount();
     if (now - lastBulletMove >= 120){
-    moveBullets(bulletY, bulletActive)
+    moveBullets(bulletY, bulletActive);
     lastBulletMove = now;
     }
     if (now - lastEnemyMove >= 450) {
@@ -435,29 +442,11 @@ while (running && lives > 0 && countRemainingEnemies(enemyAlive, 0 , ENEMY_COUNT
 
             _getch();
         }
-
-
-
-
-    }
 /*enemyX     = {4, 10, 16, 22, 28};
 enemyY     = {2, 2, 2, 2, 2};
 enemyAlive = {true, true, true, true, true};
 direction  = 1;
 lives      = 3;*/
-
-
-
-
-
-
-
-
-
-
-
-
-
 //Functions we will use.
 /*void fireBullet()
 void moveBullets()
@@ -471,7 +460,6 @@ void playGame()
 saveHighScore()
 moveCursor()
 void showInstructions()*/
-
 
 // [Instructions]
 
@@ -492,7 +480,7 @@ void showInstructions()
 
 // [Main Function]
 int main() {
-    int highScore = loadhighScore();
+    int highScore = loadHighScore();
     bool menuRunning = true;
     
     while (menuRunning) {
@@ -553,8 +541,8 @@ int main() {
 // [Terminal Helpers]
 //Space Field with all the required characters to make the game, will use 2D arrays.
 void spaceField (char field[ROWS][COLS]) {
-    for (int i = 0; i <= ROWS; i++) {
-        for (int j = 0; j <= COLS; j++){
+    for (int i = 0; i < ROWS; i++) {
+        for (int j = 0; j < COLS; j++){
             cout << " " ;
         }
     }
