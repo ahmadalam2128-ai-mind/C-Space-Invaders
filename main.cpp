@@ -111,7 +111,7 @@ void fireBullet(int playerX, int bulletX[], int bulletY[],
 
     }
 
-// 🔫 [Bullets]
+// [Bullets]
 void moveBullets(int bulletY[], bool bulletActive[])
 {
     for (int i = 0; i < BULLET_COUNT; i++)
@@ -126,7 +126,7 @@ void moveBullets(int bulletY[], bool bulletActive[])
     }
 }
 
-// 👽 [Enemies]
+// [Enemies]
 
 void moveEnemies(int enemyX[], int enemyY[], bool enemyAlive[],
                  int &direction, int &lives)
@@ -283,6 +283,7 @@ void updateRow(const char currentRow[], char previousRow[], int row)
         }
     }
 }
+
 void displayBoard(int playerX, 
                 const int enemyX[], const int enemyY[], const bool enemyAlive[],
                 const int bulletX[], const int bulletY[], const bool bulletActive[], 
@@ -290,71 +291,43 @@ void displayBoard(int playerX,
                 char previousBoard[ROWS][COLS],
                 string &previousStatus, string &previousControls)
 {
-    char currentBoard[ROWS][COLS];
+char currentBoard[ROWS][COLS];
 
-    buildBoard{currentBoard, playerX, enemyX, enemyY, enemyAlive, bulletX
-            bulletY, }
-                
-        
-        
-        
-        }
+buildBoard(currentBoard, playerX, enemyX, enemyY, enemyAlive, 
+            bulletX, bulletY, bulletActive);
 
+    for (int r = 0; r <= ROWS; r++) {
+        updateRow(currentBoard[r], previousBoard[r], r);
+    }
 
+    string status = 
+        "Score: " + to_string(score) + 
+        " Lives: " + to_string(lives) + 
+        " High: " + to_string(highScore);
 
+    string controls = 
+    "A/D or arrows: move | SPACE: Fire | Q: Quit";
 
+    if(status != previousStatus) 
+    {
+        moveCursor(ROWS + 1, 1);
+        string paddedStatus = status;
+    }
+    if (controls != previousControls) {
+        moveCursor(ROWS + 2, 1)
 
+        string paddedControls = controls;
+        while ((int)paddedControls.length() < COLS)
+        paddedControls += ' ';
 
+        cout << paddedControls;
+        previousControls = controls;
+    }
 
+    cout.flush();
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// [GAME]
 //this function will act as the central game engine.
 void playGame(int &highScore) {
     int enemyX[ENEMY_COUNT];
@@ -458,7 +431,7 @@ while (running && lives > 0 && countRemainingEnemies(enemyAlive, 0 , ENEMY_COUNT
         }
         cout << "Final score: " << score << "\n";
         cout << "Press any key to return to the menu...";
-        cout.flush();
+        cout.flush(); // guarantees the frame draws immediately before the next sleep/input cycle
 
             _getch();
         }
@@ -500,7 +473,7 @@ moveCursor()
 void showInstructions()*/
 
 
-// -------------------- Instructions --------------------
+// [Instructions]
 
 void showInstructions()
 {
@@ -517,7 +490,7 @@ void showInstructions()
     _getch();
 }
 
-//-------------Main Function----------------
+// [Main Function]
 int main() {
     int highScore = loadhighScore();
     bool menuRunning = true;
