@@ -128,7 +128,7 @@ void moveBullets(int bulletY[], bool bulletActive[])
 
 // [Enemies]
 
-void moveEnemies(int enemyX[], int enemyY[], bool enemyAlive[],
+void moveEnemies(int enemyX[0], int enemyY[0], bool enemyAlive[],
                  int &direction, int &lives)
 {
     bool hitEdge = false;
@@ -199,9 +199,7 @@ void checkCollisions(const int enemyX[], const int enemyY[],
     }
 }                          
 
-
-//[Terminal Helper]
-
+// [Terminal Helper]
 void moveCursor(int row, int col)
 {
     cout << "\033[" << row << ";" << col << "H";
@@ -341,8 +339,8 @@ void playGame(int &highScore) {
     int enemyY[ENEMY_COUNT];
     bool enemyAlive[ENEMY_COUNT];
 //allocation of parallel arrays for enemies and bullets.
-    int bulletX[BULLET_COUNT];
-    int bulletY[BULLET_COUNT];
+    int bulletX[BULLET_COUNT]={};
+    int bulletY[BULLET_COUNT]={};
     bool bulletActive[BULLET_COUNT];
 //create variables taken by game initialization
     int playerX;
