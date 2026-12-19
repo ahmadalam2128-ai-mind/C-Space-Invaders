@@ -362,28 +362,23 @@ void displayBoard(int playerX,
 
 
 
-
-
-
-
-
-
+//this function will act as the central game engine.
 void playGame(int &highScore) {
     int enemyX[ENEMY_COUNT];
     int enemyY[ENEMY_COUNT];
     bool enemyAlive[ENEMY_COUNT];
-
+//allocation of parallel arrays for enemies and bullets.
     int bulletX[BULLET_COUNT];
     int bulletY[BULLET_COUNT];
     bool bulletActive[BULLET_COUNT];
-
+//create variables taken by game initialization
     int playerX;
     int lives;
     int score;
 
     int direction = 1;
     bool running = true;
-
+//call the funciton 
     initializeGame(enemyX, enemyY, enemyAlive,
                 bulletX, bulletY, bulletActive,
                 playerX, score, lives);
@@ -395,46 +390,71 @@ void playGame(int &highScore) {
                 }
 
     string previousStatus = ""; //remembers the last status line: Score = 0, Lives: 3, HighScore = 0 
-    string previousControls = ""; //remembers the last controls line:
-//"A/D or arrows: move | SPACE: fire | Q: quit"
-                while (running && lives > 0 &&
-                countRemainingEnemies(enemyAlive, 0 , ENEMY_COUNT) > 0)
-
-                {
-
-                    while (_kbhit()) 
-                    {
-                        int key = _getch(); //removes the requirement for pressing "enter" for going to next frame
-                        if (key == 0 || key == 224){
-                            int arrow = _getch();
-                            if (arrow == 75) 
-                            movePlayer ('a', playerX);
-                            else if (arrow == 77)
-                            movePlayer ('d', playerX);
-                        }
-                        else if (key == 'q' || key == 'Q')
-                        {
-                            running = false;
-                        }
-                    
-                    
-                    }
-                }
-
+    string previousControls = ""; //remembers the last controls line: //"A/D or arrows: move | SPACE: fire | Q: quit"
 /* \033[2J clears the screen; \033[H moves the cursor to top-left (1,1).
 Done only ONCE before the loop so the game never flickers during play.*/
-    cout << "\033[2J\033[H";
+cout << "\033[2J\033[H";
 
 
     DWORD lastEnemyMove = GetTickCount();
+    DWORD lastBulletMove = GetTickCount();
+/*these are the conditions for the main game loop.
+this should exit if the player presses Q or enemies finish or lives end*/
+        while (running && lives > 0 &&
+                countRemainingEnemies(enemyAlive, 0 , ENEMY_COUNT) > 0) 
+        {
+            while (_kbhit()) //_kbhit returns its value in true or false, evaluates to true if key is pressed and is in keyboard buffer.
+            {
+                int key = _getch(); //removes the requirement for pressing "enter" for going to next frame
+                //u need a two part code for arrow keys first a 0 or 224 and then 77 or 75.
+                
+                if (key == 0 || key == 224){ //224
+                    int arrow = _getch();
+                    if (arrow == 75) //75 --> left arrow
+                    movePlayer ('a', playerX);
+                    else if (arrow == 77) //77 --> right arrow
+                    movePlayer ('d', playerX);
+                }
+                else if (key == 'q' || key == 'Q')
+                {
+                    running = false;
+                }
+                else if (key == ' ')
+                {
+                    fireBullet(playerX, 
+                        bulletX, bulletY, 
+                        bulletActive)
+                }
+                else {
+                    movePlayer(key, playerX);
+                }
+            }
+            if(!running) 
+                break;
+            DWORD now = GetTickCount();
+        if (now - lastBulletMove >= 120){
+            moveBullets(bulletY, bulletActive)
+            lastBulletMove = now;
+        }
+        if (now - lastEnemyMove >= 450) {
+            moveEnemies(enemyX, enemyY, enemyAlive, 
+                        direction, lives) 
+                        
+        }
 
 
-}
+
+        }
 
 
 
 
-
+    }
+/*enemyX     = {4, 10, 16, 22, 28};
+enemyY     = {2, 2, 2, 2, 2};
+enemyAlive = {true, true, true, true, true};
+direction  = 1;
+lives      = 3;*/
 
 
 
