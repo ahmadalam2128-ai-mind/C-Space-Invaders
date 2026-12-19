@@ -37,3 +37,4 @@ void playGame(int &highScore) {
 
 
 }
+int main() {}

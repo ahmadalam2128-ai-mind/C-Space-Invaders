@@ -283,15 +283,6 @@ void updateRow(const char currentRow[], char previousRow[], int row)
         }
     }
 }
-
-
-
-
-
-
-
-
-
 void displayBoard(int playerX, 
                 const int enemyX[], const int enemyY[], const bool enemyAlive[],
                 const int bulletX[], const int bulletY[], const bool bulletActive[], 
@@ -303,7 +294,11 @@ void displayBoard(int playerX,
 
     buildBoard{currentBoard, playerX, enemyX, enemyY, enemyAlive, bulletX
             bulletY, }
-                }
+                
+        
+        
+        
+        }
 
 
 
@@ -398,50 +393,74 @@ cout << "\033[2J\033[H";
     DWORD lastBulletMove = GetTickCount();
 /*these are the conditions for the main game loop.
 this should exit if the player presses Q or enemies finish or lives end*/
-        while (running && lives > 0 &&
-                countRemainingEnemies(enemyAlive, 0 , ENEMY_COUNT) > 0) 
-        {
-            while (_kbhit()) //_kbhit returns its value in true or false, evaluates to true if key is pressed and is in keyboard buffer.
-            {
-                int key = _getch(); //removes the requirement for pressing "enter" for going to next frame
-                //u need a two part code for arrow keys first a 0 or 224 and then 77 or 75.
+while (running && lives > 0 && countRemainingEnemies(enemyAlive, 0 , ENEMY_COUNT) > 0) 
+{
+    while (_kbhit()) //_kbhit returns its value in true or false, evaluates to true if key is pressed and is in keyboard buffer.
+{
+    int key = _getch(); //removes the requirement for pressing "enter" for going to next frame
+    //u need a two part code for arrow keys first a 0 or 224 and then 77 or 75.
                 
-                if (key == 0 || key == 224){ //224
-                    int arrow = _getch();
-                    if (arrow == 75) //75 --> left arrow
-                    movePlayer ('a', playerX);
-                    else if (arrow == 77) //77 --> right arrow
-                    movePlayer ('d', playerX);
-                }
-                else if (key == 'q' || key == 'Q')
-                {
-                    running = false;
-                }
-                else if (key == ' ')
-                {
-                    fireBullet(playerX, 
-                        bulletX, bulletY, 
-                        bulletActive)
-                }
-                else {
-                    movePlayer(key, playerX);
-                }
-            }
-            if(!running) 
-                break;
-            DWORD now = GetTickCount();
-        if (now - lastBulletMove >= 120){
-            moveBullets(bulletY, bulletActive)
-            lastBulletMove = now;
+    if (key == 0 || key == 224){ //224
+    int arrow = _getch();
+    if (arrow == 75) //75 --> left arrow
+            movePlayer ('a', playerX);
+    else if (arrow == 77) //77 --> right arrow
+            movePlayer ('d', playerX);
+    }
+    else if (key == 'q' || key == 'Q')
+    {
+        running = false;
+    }
+    else if (key == ' ')
+    {
+        fireBullet(playerX, 
+        bulletX, bulletY, 
+        bulletActive)
+    }
+    else {
+        movePlayer(key, playerX);
+    }
+}
+    if(!running) 
+    break;
+    DWORD now = GetTickCount();
+    if (now - lastBulletMove >= 120){
+    moveBullets(bulletY, bulletActive)
+    lastBulletMove = now;
+    }
+    if (now - lastEnemyMove >= 450) {
+    moveEnemies(enemyX, enemyY, enemyAlive, 
+                direction, lives);
+        lastEnemyMove = now;
+    }
+
+    checkCollisions(enemyX, enemyY, enemyAlive,
+                    bulletX, bulletY, bulletActive,
+                    &score);
+    displayBoard(playerX,enemyX, enemyY, enemyAlive, bulletX, bulletY, bulletActive, 
+        score, lives, highScore, previousBoard, previousStatus, previousControls);
+                    Sleep(20);    
         }
-        if (now - lastEnemyMove >= 450) {
-            moveEnemies(enemyX, enemyY, enemyAlive, 
-                        direction, lives) 
-                        
+
+        saveHighScore(score, &highScore);
+
+
+        moveCursor(FRAME_LINES + 2, 1);
+        cout << "\033[2K";
+
+        if (lives <= 0)
+        cout << "[GAME OVER]: UNABLE TO STOP ENEMIES";
+        else if(!running)
+        cout << "Game Quit with loss" << endl;
+        else {
+        cout << "ALL ENEMIES ARE DESTROYED" << endl;
+        cout << "GAME WON" << endl;
         }
+        cout << "Final score: " << score << "\n";
+        cout << "Press any key to return to the menu...";
+        cout.flush();
 
-
-
+            _getch();
         }
 
 
