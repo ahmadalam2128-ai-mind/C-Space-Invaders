@@ -483,39 +483,6 @@ moveCursor()
 void showInstructions()*/
 
 
-// [Terminal Helpers]
-//Space Field with all the required characters to make the game, will use 2D arrays.
-void spaceField (char field[ROWS][COLS]) {
-    for (int i = 0; i <= ROWS; i++) {
-        for (int j = 0; j <= COLS; j++){
-            cout << " " ;
-        }
-    }
-   
-    
-    
-}
-/*the spaceField function built it in memory, the 
-upcoming function prints it.*/
-void printField() {
-    
-    {
-        int key = _getch(); //get character: 
-        if (key == 0 || key == 224) {
-            int arrow = _getch();
-        }
-    }
-    
-}
-
-
-
-
-
-
-
-
-
 // -------------------- Instructions --------------------
 
 void showInstructions()
@@ -591,4 +558,29 @@ int main() {
     cout << "Thanks for playing!\n";
 
     return 0;
+}
+
+// [Terminal Helpers]
+//Space Field with all the required characters to make the game, will use 2D arrays.
+void spaceField (char field[ROWS][COLS]) {
+    for (int i = 0; i <= ROWS; i++) {
+        for (int j = 0; j <= COLS; j++){
+            cout << " " ;
+        }
+    }
+   
+    
+    
+}
+/*the spaceField function built it in memory, the 
+upcoming function prints it.*/
+void printField() {
+    
+    {
+        int key = _getch(); //get character: 
+        if (key == 0 || key == 224) {
+            int arrow = _getch();
+        }
+    }
+    
 }
