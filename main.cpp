@@ -89,12 +89,7 @@ void movePlayer(int key, int &playerX)
         playerX++;
 }
 
-
 //Fires one bullet from just above the player, if a free slot exists
-
-        
-
-
 void fireBullet(int playerX, int bulletX[], int bulletY[], 
                 bool bulletActive[])
     {
