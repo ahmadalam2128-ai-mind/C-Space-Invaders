@@ -21,5 +21,5 @@ enhances pattern recognition skills which are important in everyday life.
 A scoreboard, or a score tally. 
 A menu with options. 
 Highscore feature 
-Main feature will obviously be the environment of the game 
+Main feature will obviously be the environment of the game \
 <img width="741" height="572" alt="Space Invaders" src="https://github.com/user-attachments/assets/aa366262-3b94-4c1a-9288-2ca1e5d128f4" />
