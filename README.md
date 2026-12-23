@@ -20,3 +20,5 @@ Main feature will obviously be the environment of the game
                                      |
                                      ^
                                   [ /A\ ]
+
+<img width="741" height="572" alt="Space Invaders" src="https://github.com/user-attachments/assets/edd86431-fb52-48f5-886e-8275a08bede8" />
