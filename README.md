@@ -1,4 +1,4 @@
-C++ Space Invaders 
+C++ Space Invaders \
 A space shooter game
 ```text
    _____ ____  ___   ______ ______   ____ _   ___    _____    ____  __________  _____
