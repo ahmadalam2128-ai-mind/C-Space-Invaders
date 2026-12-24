@@ -214,7 +214,7 @@ void buildBoard(char board[ROWS][COLS],
         for (int c = 0; c < COLS; c++)
             board[r][c] = ' ';
     }
-    // Border
+    // 
     for (int c = 0; c < COLS; c++){
         board[0][c] = '-';
         board[ROWS - 1][c] = '-';
@@ -246,8 +246,8 @@ void buildBoard(char board[ROWS][COLS],
     // Player
     board[PLAYER_ROW][playerX] = 'A';
 }
-
-
+//update only: changes parts of one row
+//Prevents frame trails and full-screen flicker.
 void updateRow(const char currentRow[], char previousRow[], int row)
 {
     int c = 0;
@@ -283,18 +283,18 @@ void displayBoard(int playerX,
                 string &previousStatus, string &previousControls)
 {
 char currentBoard[ROWS][COLS];
-
+//buildBoard will fill currentBoard with borders, spaces, W, A.
 buildBoard(currentBoard, playerX, enemyX, enemyY, enemyAlive, 
             bulletX, bulletY, bulletActive);
 
-    for (int r = 0; r < ROWS; r++) {
-        updateRow(currentBoard[r], previousBoard[r], r);
+for (int r = 0; r < ROWS; r++) {
+    updateRow(currentBoard[r], previousBoard[r], r);
     }
 
-    string status = 
-        "Score: " + to_string(score) + 
-        " Lives: " + to_string(lives) + 
-        " High: " + to_string(highScore);
+string status = 
+    "Score: " + to_string(score) + 
+    " Lives: " + to_string(lives) + 
+    " High: " + to_string(highScore);
 
     string controls = 
     "A/D or arrows: move | SPACE: Fire | Q: Quit";
@@ -410,6 +410,7 @@ while (running && lives > 0 && countRemainingEnemies(enemyAlive, 0 , ENEMY_COUNT
     checkCollisions(enemyX, enemyY, enemyAlive,
                     bulletX, bulletY, bulletActive,
                     &score);
+    
     displayBoard(playerX,enemyX, enemyY, enemyAlive, bulletX, bulletY, bulletActive, 
         score, lives, highScore, previousBoard, previousStatus, previousControls);
                     Sleep(20);    
