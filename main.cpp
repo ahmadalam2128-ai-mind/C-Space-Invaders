@@ -109,7 +109,7 @@ void fireBullet(int playerX, int bulletX[], int bulletY[],
 // [Bullets]
 void moveBullets(int bulletY[], bool bulletActive[])
 {
-    for (int i = 0; i < BULLET_COUNT; i++)
+    for (int i = 0; i < BULLET_COUNT; i++) 
     {
         if (bulletActive[i])
         {
@@ -176,18 +176,18 @@ void checkCollisions(const int enemyX[], const int enemyY[],
 {                
     for (int b = 0; b < BULLET_COUNT; b++)
     {
-        if (bulletActive[b])
+        if (bulletActive[b]) 
         {
-            for (int e = 0; e < ENEMY_COUNT; e++)
+            for (int e = 0; e < ENEMY_COUNT; e++) 
             {
                 if (enemyAlive[e] &&
                     bulletX[b] == enemyX[e] &&
                     bulletY[b] == enemyY[e])
                 {
-                    enemyAlive[e] = false;
-                    bulletActive[b] = false;
-                    *score += 10;
-                    break;
+                    enemyAlive[e] = false; //
+                    bulletActive[b] = false; //
+                    *score += 10; //so playGame's score updates
+                    break; //so now dead bullet hits the enemy on the same frame
                 }
             }
         }
@@ -247,7 +247,7 @@ void buildBoard(char board[ROWS][COLS],
     board[PLAYER_ROW][playerX] = 'A';
 }
 //update only: changes parts of one row
-//Prevents frame trails and full-screen flicker.
+//compares the currentBoard with previousBoard, only checks which characters are changed
 void updateRow(const char currentRow[], char previousRow[], int row)
 {
     int c = 0;
@@ -479,7 +479,7 @@ int main() {
     
     while (menuRunning) {
     
-        cout << "\033[2J\033[H"; //
+        cout << "\033[2J\033[H"; //Clear screen and display
     
     cout << "         Defending the cosmos" << endl;
     cout << "             Space Invaders" << endl;
@@ -493,7 +493,7 @@ int main() {
     cout << " [ 4 ]: Quit Game" << endl;
 
         int choice;
-
+        //edge case: if there is no valid int in cin
         if (!(cin >> choice)){
             cin.clear();
             cin.ignore(10000, '\n');
@@ -530,29 +530,3 @@ int main() {
     cout << "Thanks for playing!\n";
 
     return 0;
-}
-
-// [Terminal Helpers]
-//Space Field with all the required characters to make the game, will use 2D arrays.
-void spaceField (char field[ROWS][COLS]) {
-    for (int i = 0; i < ROWS; i++) {
-        for (int j = 0; j < COLS; j++){
-            cout << " " ;
-        }
-    }
-   
-    
-    
-}
-/*the spaceField function built it in memory, the 
-upcoming function prints it.*/
-void printField() {
-    
-    {
-        int key = _getch(); //get character: 
-        if (key == 0 || key == 224) {
-            int arrow = _getch();
-        }
-    }
-    
-}
